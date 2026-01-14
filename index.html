@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SDGs11｜住み続けられるまちづくり｜家を買うときの選択タイプ診断</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app" id="app">
+      <section class="stage" aria-label="画面">
+        <div class="stage__bg" id="stageBg" role="img" aria-label="背景"></div>
+        <div class="stage__overlay">
+          <header class="header">
+            <p class="header__kicker">SDGs11｜住み続けられるまちづくり</p>
+            <h1 class="header__title">家を買うときの選択タイプ診断</h1>
+            <p class="header__desc">
+              将来、家を買うときのあなたの選び方から、まちづくりの考え方の傾向を見てみよう。
+            </p>
+          </header>
+
+          <div class="card" id="card">
+            <!-- Start screen -->
+            <section class="view" id="viewStart">
+              <h2 class="view__title">はじめに</h2>
+              <ul class="bullet">
+                <li>舞台は「あなたが将来、家を買うとき」</li>
+                <li>3つのポイントで家を1つ選ぶ</li>
+                <li>各項目で A / B / C から1つ選択</li>
+                <li>最も多く選んだタイプで、まちづくりの考え方がわかる</li>
+              </ul>
+
+              <div class="actions">
+                <button class="btn btn--primary" id="btnToShop" type="button">不動産店へ行く</button>
+              </div>
+
+              <p class="hint">背景：全体マップ</p>
+            </section>
+
+            <!-- Quiz screen -->
+            <section class="view is-hidden" id="viewQuiz" aria-live="polite">
+              <div class="progress" aria-label="進捗">
+                <div class="progress__bar" id="progressBar"></div>
+              </div>
+
+              <h2 class="view__title" id="questionTitle">質問</h2>
+              <p class="view__subtitle" id="questionSubtitle">各項目で A / B / C から1つ選択</p>
+
+              <form id="quizForm" class="quiz" novalidate>
+                <fieldset class="quiz__fieldset" id="fieldsetQ1">
+                  <legend class="quiz__legend">【選択①】家の立地を選ぶとしたら 📍</legend>
+
+                  <label class="choice">
+                    <input type="radio" name="q1" value="A" />
+                    <span class="choice__label"><span class="choice__badge">A</span>通学・通勤が便利で、今の生活に合う場所</span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="q1" value="B" />
+                    <span class="choice__label"><span class="choice__badge">B</span>病院・学校・公共施設が近く、地域で支え合える場所</span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="q1" value="C" />
+                    <span class="choice__label"><span class="choice__badge">C</span>これから発展しそうな新しいエリア</span>
+                  </label>
+                </fieldset>
+
+                <fieldset class="quiz__fieldset" id="fieldsetQ2">
+                  <legend class="quiz__legend">【選択②】家の性能・つくり 🏡</legend>
+
+                  <label class="choice">
+                    <input type="radio" name="q2" value="A" />
+                    <span class="choice__label"><span class="choice__badge">A</span>価格が手ごろで、最低限の設備があればよい</span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="q2" value="B" />
+                    <span class="choice__label"><span class="choice__badge">B</span>断熱性や耐震性が高く、長く安心して住める家</span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="q2" value="C" />
+                    <span class="choice__label"><span class="choice__badge">C</span>最新設備やデザイン性の高い家</span>
+                  </label>
+                </fieldset>
+
+                <fieldset class="quiz__fieldset" id="fieldsetQ3">
+                  <legend class="quiz__legend">【選択③】まちとの関わり方 🤝</legend>
+
+                  <label class="choice">
+                    <input type="radio" name="q3" value="A" />
+                    <span class="choice__label"><span class="choice__badge">A</span>ご近所づきあいは必要最低限でいい</span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="q3" value="B" />
+                    <span class="choice__label"><span class="choice__badge">B</span>地域活動や防災に参加し、つながりを大切にしたい</span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="q3" value="C" />
+                    <span class="choice__label"><span class="choice__badge">C</span>新しいコミュニティや働き方を自分から作りたい</span>
+                  </label>
+                </fieldset>
+
+                <div class="actions actions--split">
+                  <button class="btn" id="btnReset" type="button">やり直す</button>
+                  <button class="btn btn--primary" id="btnResult" type="submit">結果を見る</button>
+                </div>
+
+                <p class="hint">背景：不動産店内</p>
+              </form>
+            </section>
+
+            <!-- Result screen -->
+            <section class="view is-hidden" id="viewResult" aria-live="polite">
+              <h2 class="view__title">診断結果</h2>
+              <div class="result" id="resultBox">
+                <p class="result__type" id="resultType">—</p>
+                <p class="result__headline" id="resultHeadline">—</p>
+                <p class="result__desc" id="resultDesc">—</p>
+
+                <div class="result__meta">
+                  <div class="chips" aria-label="集計">
+                    <span class="chip" id="chipA">A: 0</span>
+                    <span class="chip" id="chipB">B: 0</span>
+                    <span class="chip" id="chipC">C: 0</span>
+                  </div>
+                  <p class="result__note" id="resultNote"></p>
+                </div>
+              </div>
+
+              <div class="actions actions--split">
+                <button class="btn" id="btnBackToQuiz" type="button">質問に戻る</button>
+                <button class="btn btn--primary" id="btnRestart" type="button">最初から</button>
+              </div>
+            </section>
+          </div>
+
+          <footer class="footer">
+            <small>© SDGs11 Quiz Prototype</small>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
